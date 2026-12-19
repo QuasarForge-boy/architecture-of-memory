@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Architecture of Memory — a digital exhibition in nine rooms</title>
+    <meta name="description" content="An exhibition about what we keep, what we alter and what we lose in the rebuilding. Nine rooms, drawn live in the browser." />
+    <meta name="theme-color" content="#ECE6DA" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ECE6DA'/%3E%3Cpath d='M6 26V6h20v20H6zm3-3h6v-7H9v7zm9 0h5v-14h-5v14z' fill='%2317150F'/%3E%3Ccircle cx='12' cy='21' r='1.4' fill='%23D3371B'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CYyYfSTE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ikmLence.css">
+  </head>
+  <body>
+    <a class="skip" href="#first-room">Skip to the exhibition</a>
+
+    <header class="topbar" aria-label="Exhibition">
+      <a class="topbar__brand" href="#threshold">
+        <span>The Architecture of Memory</span>
+        <span class="topbar__dates">12.09.2026 — 28.03.2027</span>
+      </a>
+      <div class="topbar__actions">
+        <button class="topbar__btn" type="button" data-motion-toggle aria-pressed="true">Motion <b>on</b></button>
+        <button class="topbar__btn" type="button" data-index-open aria-expanded="false" aria-controls="index">Index</button>
+      </div>
+    </header>
+
+    <div class="sheetframe" aria-hidden="true"></div>
+
+    <nav class="planstrip" aria-label="Rooms">
+      <div class="planstrip__inner">
+        <div class="planstrip__track" data-planstrip-track></div>
+        <div class="planstrip__marker" data-planstrip-marker aria-hidden="true"></div>
+      </div>
+    </nav>
+
+    <main id="exhibition">
+
+      <!-- 00 THRESHOLD -->
+      <section class="room room--threshold" id="threshold" data-room="00" data-theme="paper" data-title="Threshold">
+        <div class="track" style="--len: 210svh">
+          <div class="stage">
+            <canvas class="hero__canvas" data-hero-canvas role="img" aria-label="A floor plan of six rooms, drawn in ink, slicing through the title of the exhibition."></canvas>
+            <h1 class="hero__title" data-hero-title>
+              <span class="hero__line"><span class="hero__w hero__w--the">The</span> <span class="hero__w hero__w--arch">Architecture</span></span>
+              <span class="hero__line"><span class="hero__w hero__w--of">of</span> <span class="hero__w hero__w--mem">Memory</span></span>
+            </h1>
+            <div class="hero__meta">
+              <p class="mono">A digital exhibition in nine rooms</p>
+              <p class="hero__lede">On what we keep, what we alter and what we lose in the rebuilding.</p>
+              <p class="mono">Hall 9, The Old Sorting Office<br />12.09.2026 — 28.03.2027</p>
+            </div>
+            <a class="mark enter" href="#first-room" data-enter>
+              <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" /><path d="M22 11v21M15 25l7 7 7-7" /></svg>
+              <span>Enter</span>
+            </a>
+            <div class="hero__block" aria-hidden="true">
+              <span>Sheet 00</span><span>Threshold</span><span>Scale 1:50</span><span>Drawn 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wallband" data-band="01" aria-hidden="true"><span>01</span><span>The First Room</span></div>
+
+      <!-- 01 THE FIRST ROOM -->
+      <section class="room room--thesis" id="first-room" data-room="01" data-theme="paper" data-title="The First Room">
+        <div class="thesis">
+          <aside class="thesis__notes mono">
+            <p><b>Note 01</b> The title is borrowed from the classical art of memory, in which orators stored a speech in the rooms of an imagined building and walked it back.</p>
+            <p><b>Note 02</b> In 1932 the psychologist F. C. Bartlett showed that remembering is reconstructive: a story, retold, drifts toward what the teller already knows.</p>
+            <figure class="thesis__fig" data-fig></figure>
+            <figure class="thesis__small">
+              <div class="plate"><img src="plates/plate-stair.jpg" alt="A wooden staircase turning against a plaster wall, sunlight from a tall window falling across the banister." width="942" height="1167" loading="lazy" decoding="async" /></div>
+              <figcaption class="mono"><span>Plate II</span> Stairwell, the house on Alder Street.</figcaption>
+            </figure>
+          </aside>
+          <div class="thesis__main">
+            <h2 class="thesis__headline" data-reveal-lines>Memory is not a room you return to. <em>It is a room you rebuild.</em></h2>
+            <div class="thesis__body">
+              <p data-reveal>We do not remember rooms as they were. We remember the light in them, the sound of a door, the temperature of a wall at noon. Each act of recall is an act of construction: the mind drafts a plan from what survives, fills the gaps with what it has seen since, and calls the result the past.</p>
+              <p data-reveal>The Architecture of Memory takes this literally. Nine rooms, built in a single line, each holding one work about what is kept, what is altered and what is lost in the rebuilding. Nothing here is preserved. Everything is redrawn.</p>
+            </div>
+          </div>
+          <figure class="thesis__plate" data-parallax="0.12">
+            <div class="plate"><img src="plates/plate-room.jpg" alt="An empty room with a single wooden chair, late sunlight falling through a tall window across the floor and up the wall." width="1413" height="778" loading="lazy" decoding="async" /></div>
+            <figcaption class="mono"><span>Plate I</span> Room with a chair, late afternoon. From the series <i>Rooms I Have Left</i>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="wallband" data-band="02" aria-hidden="true"><span>02</span><span>Gallery I</span></div>
+
+      <!-- 02 PLAN FOR A HOUSE I NEVER LIVED IN -->
+      <section class="room room--house" id="house" data-room="02" data-theme="paper" data-title="Plan for a House I Never Lived In">
+        <div class="track" style="--len: 420svh">
+          <div class="stage">
+            <canvas class="house__canvas" data-house-canvas role="img" aria-label="A floor plan of a house that redraws itself: walls slide, rooms grow and shrink, and their names change from kitchen to memory."></canvas>
+            <header class="room__label mono"><span>02</span><span>Gallery I</span></header>
+            <div class="walltext walltext--house">
+              <p class="walltext__artist mono">Ines Halvorsen, 2024</p>
+              <h2 class="walltext__title">Plan for a House I Never Lived In</h2>
+              <p class="walltext__medium mono">Procedural ink on paper. Infinite duration.</p>
+              <p class="walltext__body">A house is drawn from a list of rooms. Then it is remembered: the rooms that mattered grow, the corridor narrows, the kitchen becomes a closet. Halvorsen’s plan redraws itself whenever it is looked at, which is to say it is never the same house twice.</p>
+              <div class="house__controls">
+                <button class="mark" type="button" data-house-rebuild>
+                  <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" /><path d="M13 22h18M24 15l7 7-7 7" /></svg>
+                  <span>Rebuild</span>
+                </button>
+                <p class="house__state mono"><span data-house-state>As built</span> <b data-house-count>01 / 04</b></p>
+                <button class="mark house__next" type="button" data-house-next><span>Remember again</span></button>
+              </div>
+            </div>
+            <p class="house__note" data-house-note aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="wallband" data-band="03" aria-hidden="true"><span>03</span><span>Gallery II</span></div>
+
+      <!-- 03 WINDOW, 4:17 PM -->
+      <section class="room room--window" id="window" data-room="03" data-theme="night" data-title="Window, 4:17 PM">
+        <div class="track" style="--len: 300svh">
+          <div class="stage">
+            <canvas class="window__canvas" data-window-canvas role="img" aria-label="A dark room with one window. A patch of sunlight crosses the floor and climbs the far wall as the day passes."></canvas>
+            <header class="room__label mono"><span>03</span><span>Gallery II</span></header>
+            <div class="walltext walltext--window">
+              <p class="walltext__artist mono">Tomás Vieira, 2021</p>
+              <h2 class="walltext__title">Window, <span data-window-clock>4:17 PM</span></h2>
+              <p class="walltext__medium mono">Light, wall, clock. Dimensions variable.</p>
+              <p class="walltext__body">One room, one window, one winter day. The sun enters at 7:30 and leaves at 5:30, and in between it draws the room from the far wall to the near one. Vieira calls it a portrait of a room made by the light that passed through it.</p>
+            </div>
+            <div class="window__ruler">
+              <label class="mono" for="window-time">Drag the day</label>
+              <input id="window-time" type="range" min="5" max="21" step="0.01" value="16.283" data-window-range aria-label="Time of day" />
+              <div class="window__ticks mono" aria-hidden="true"><span>05</span><span>07</span><span>09</span><span>11</span><span>13</span><span>15</span><span>17</span><span>19</span><span>21</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wallband" data-band="04" aria-hidden="true"><span>04</span><span>Gallery III</span></div>
+
+      <!-- 04 INDEX OF ABSENT THINGS -->
+      <section class="room room--index" id="index-cards" data-room="04" data-theme="walnut" data-title="Index of Absent Things">
+        <div class="indexroom">
+          <header class="room__label mono"><span>04</span><span>Gallery III</span></header>
+          <div class="walltext walltext--index">
+            <p class="walltext__artist mono">Aiko Murayama, 2019–ongoing</p>
+            <h2 class="walltext__title">Index of Absent Things</h2>
+            <p class="walltext__medium mono">Twenty-four index cards, oak drawer, typewriter ribbon.</p>
+            <p class="walltext__body">Murayama files things that are gone the way a library files books: by subject, by last known location, by the person who last held them. The drawer is complete. Nothing in it has ever been checked out.</p>
+          </div>
+          <div class="drawer">
+            <div class="drawer__front">
+              <div class="drawer__tabs mono" role="tablist" aria-label="Filed under" data-card-tabs></div>
+              <div class="drawer__count mono"><span data-card-count>24 entries</span> · none recovered</div>
+            </div>
+            <div class="drawer__box">
+              <div class="drawer__grid" data-card-grid></div>
+            </div>
+          </div>
+        </div>
+        <div class="cardview" data-cardview hidden>
+          <div class="cardview__scrim" data-card-close></div>
+          <article class="cardview__card" role="dialog" aria-modal="true" aria-labelledby="cardview-title" data-cardview-card></article>
+          <div class="cardview__nav mono">
+            <button type="button" data-card-prev>← Previous</button>
+            <button type="button" data-card-close>Re-file</button>
+            <button type="button" data-card-next>Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="wallband" data-band="05" aria-hidden="true"><span>05</span><span>Gallery IV</span></div>
+
+      <!-- 05 PALIMPSEST -->
+      <section class="room room--palimpsest" id="palimpsest" data-room="05" data-theme="paper-hi" data-title="Palimpsest">
+        <div class="track" style="--len: 380svh">
+          <div class="stage">
+            <header class="room__label mono"><span>05</span><span>Gallery IV</span></header>
+            <div class="walltext walltext--palimpsest">
+              <p class="walltext__artist mono">Lukas Brandt, 2023</p>
+              <h2 class="walltext__title">Palimpsest</h2>
+              <p class="walltext__medium mono">Five sheets of tracing paper, graphite, red pencil.</p>
+              <p class="walltext__body">The same bedroom, drawn five times across thirty-nine years. Each sheet is laid over the last, so the room you see is all of them at once: the window where it was, the window where it was said to be, the window that may not exist.</p>
+              <ol class="palimpsest__years mono" data-pal-years></ol>
+            </div>
+            <div class="palimpsest__stack" data-pal-stack aria-label="Five superimposed drawings of the same bedroom, dated 1987 to 2026."></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wallband" data-band="06" aria-hidden="true"><span>06</span><span>Gallery V</span></div>
+
+      <!-- 06 ROOMS I HAVE LEFT -->
+      <section class="room room--photos" id="rooms" data-room="06" data-theme="paper" data-title="Rooms I Have Left">
+        <div class="track" style="--len: 460svh">
+          <div class="stage">
+            <header class="room__label mono"><span>06</span><span>Gallery V</span></header>
+            <div class="walltext walltext--photos">
+              <p class="walltext__artist mono">Nadia Okafor, 2018–2025</p>
+              <h2 class="walltext__title">Rooms I Have Left</h2>
+              <p class="walltext__medium mono">Five large-format photographs.</p>
+              <p class="walltext__body">Okafor photographs each room on the day she leaves it, after the boxes are gone and before the keys are handed over. She has never returned to any of them. The rooms have continued, she assumes, without her.</p>
+            </div>
+            <div class="photos__strip" data-photos-strip></div>
+            <div class="photos__caption">
+              <p class="mono" data-photos-no>Plate V.1</p>
+              <p class="photos__place" data-photos-place></p>
+              <p class="photos__since mono" data-photos-since></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wallband" data-band="07" aria-hidden="true"><span>07</span><span>The Long Room</span></div>
+
+      <!-- 07 THE LONG ROOM -->
+      <section class="room room--long" id="long-room" data-room="07" data-theme="blueprint" data-title="The Long Room">
+        <div class="track" style="--len: 1000svh">
+          <div class="stage">
+            <canvas class="long__canvas" data-long-canvas role="img" aria-label="A corridor in one-point perspective: ten doorways in a line, each inscribed with a year and a line of text, receding toward a white room."></canvas>
+            <header class="room__label mono"><span>07</span><span>A corridor of ten doors</span></header>
+            <div class="long__intro">
+              <h2 class="long__title">The Long Room</h2>
+              <p class="walltext__body">Ten doors in a line, each one a year. Walk through them in order, from the room you are in to the first room you remember.</p>
+              <p class="mono long__hint">Scroll to walk</p>
+            </div>
+            <p class="long__count mono" data-long-count>Door 01 / 10</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="wallband" data-band="08" aria-hidden="true"><span>08</span><span>The White Room</span></div>
+
+      <!-- 08 THE WHITE ROOM -->
+      <section class="room room--white" id="white-room" data-room="08" data-theme="white" data-title="The White Room">
+        <div class="white">
+          <header class="room__label mono"><span>08</span><span>Leave a room</span></header>
+          <div class="white__prompt">
+            <h2 class="white__title">Before you leave, leave a room.</h2>
+            <p class="white__lede">Name one you still remember. It will be drawn as you remember it — which is to say, slightly wrong.</p>
+            <form class="white__form" data-room-form>
+              <label class="mono" for="room-name">The room you remember</label>
+              <div class="white__field">
+                <input id="room-name" name="room" type="text" maxlength="60" autocomplete="off" placeholder="the kitchen on Alder Street" data-room-input />
+                <button class="mark" type="submit">
+                  <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" /><path d="M13 22h18M24 15l7 7-7 7" /></svg>
+                  <span>Draw it</span>
+                </button>
+              </div>
+              <p class="white__hint mono" data-room-hint>Try: attic, kitchen, my brother’s room, the cellar, a narrow hallway.</p>
+            </form>
+          </div>
+          <figure class="white__plan">
+            <canvas data-room-canvas role="img" aria-label="A floor plan drawn from the room you named."></canvas>
+            <figcaption class="mono" data-room-caption></figcaption>
+          </figure>
+          <div class="white__wall">
+            <h3 class="mono">Rooms left by other visitors</h3>
+            <ul class="wallgrid" data-wall-grid></ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TITLE BLOCK -->
+    <footer class="titleblock" id="exit" data-theme="paper">
+      <div class="titleblock__grid">
+        <div class="tb"><span class="mono">Exhibition</span><b>The Architecture of Memory</b></div>
+        <div class="tb"><span class="mono">Rooms</span><b>Nine, in a single line</b></div>
+        <div class="tb"><span class="mono">Dates</span><b>12.09.2026 — 28.03.2027</b></div>
+        <div class="tb"><span class="mono">Location</span><b>Hall 9, The Old Sorting Office, Port Aurel</b></div>
+        <div class="tb"><span class="mono">Hours</span><b>Tue–Sun, 10:00–19:00. Thursdays until 22:00.</b></div>
+        <div class="tb"><span class="mono">Admission</span><b>Free. Timed entry.</b></div>
+        <div class="tb"><span class="mono">Sheet</span><b>09 / 09</b></div>
+        <div class="tb"><span class="mono">Scale</span><b>1 : 1</b></div>
+        <div class="tb tb--wide"><span class="mono">Drawn</span><b>In code. Canvas, SVG and CSS; no frameworks. Set in Fraunces and IBM Plex Mono.</b></div>
+        <div class="tb tb--wide"><span class="mono">Note</span><b>This exhibition is fictional. Every room on this site is drawn in your browser, live, each time you arrive.</b></div>
+      </div>
+      <div class="titleblock__end">
+        <a class="mark" href="#threshold" data-top>
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" /><path d="M22 32V11M15 18l7-7 7 7" /></svg>
+          <span>Return to the threshold</span>
+        </a>
+        <p class="mono">© 2026 The Architecture of Memory</p>
+      </div>
+    </footer>
+
+    <!-- INDEX OVERLAY -->
+    <div class="indexoverlay" id="index" data-index hidden>
+      <div class="indexoverlay__scrim" data-index-close></div>
+      <div class="indexoverlay__sheet" role="dialog" aria-modal="true" aria-label="Index of rooms">
+        <div class="indexoverlay__head">
+          <p class="mono">Index — plan of the exhibition</p>
+          <button class="topbar__btn" type="button" data-index-close>Close <b>Esc</b></button>
+        </div>
+        <div class="indexoverlay__plan" data-index-plan></div>
+        <ol class="indexoverlay__list mono" data-index-list></ol>
+      </div>
+    </div>
+
+    <div class="cursor" data-cursor aria-hidden="true"><i></i><span class="mono"></span></div>
+
+  </body>
+</html>
