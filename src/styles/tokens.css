@@ -1,0 +1,113 @@
+/* ─────────────────────────────────────────────────────────────
+   Design tokens
+   The drawing set: paper, ink, one red pencil, one blueprint.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* materials */
+  --paper: #ece6da;
+  --paper-hi: #f4f0e6;
+  --paper-lo: #ded6c6;
+  --ink: #17150f;
+  --ink-2: #3d3a31;
+  --graphite: #7a756b;
+  --rule: rgba(23, 21, 15, 0.16);
+  --rule-strong: rgba(23, 21, 15, 0.42);
+  --vermilion: #d3371b;
+  --night: #100e0b;
+  --night-2: #1b1814;
+  --walnut: #211b15;
+  --walnut-2: #2e251c;
+  --card: #ece2cc;
+  --card-2: #e2d6bb;
+  --blueprint: #0f2a4a;
+  --blueprint-2: #17395f;
+  --chalk: #e4eaf0;
+  --white-room: #f8f5ee;
+
+  /* type */
+  --font-serif: 'Fraunces Variable', 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* rhythm */
+  --gutter: clamp(18px, 4.2vw, 68px);
+  --strip-h: 54px;
+  --bar-h: 56px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* chrome adapts to the room it sits over */
+  --chrome-fg: var(--ink);
+  --chrome-rule: rgba(23, 21, 15, 0.2);
+  --chrome-bg: var(--paper);
+
+  /* the top margin takes the colour of the room that has reached it */
+  --bar-bg: var(--paper);
+  --bar-fg: var(--ink);
+  --bar-rule: rgba(23, 21, 15, 0.2);
+}
+
+body[data-bar='night'],
+body[data-bar='walnut'],
+body[data-bar='blueprint'] {
+  --bar-fg: var(--chalk);
+  --bar-rule: rgba(228, 234, 240, 0.22);
+}
+body[data-bar='night'] { --bar-bg: var(--night); }
+body[data-bar='walnut'] { --bar-bg: var(--walnut); }
+body[data-bar='blueprint'] { --bar-bg: var(--blueprint); }
+body[data-bar='white'] { --bar-bg: var(--white-room); }
+body[data-bar='paper-hi'] { --bar-bg: var(--paper-hi); }
+
+body[data-theme='night'],
+body[data-theme='walnut'],
+body[data-theme='blueprint'] {
+  --chrome-fg: var(--chalk);
+  --chrome-rule: rgba(228, 234, 240, 0.22);
+}
+body[data-theme='night'] { --chrome-bg: var(--night); }
+body[data-theme='walnut'] { --chrome-bg: var(--walnut); }
+body[data-theme='blueprint'] { --chrome-bg: var(--blueprint); }
+body[data-theme='white'] { --chrome-bg: var(--white-room); }
+body[data-theme='paper-hi'] { --chrome-bg: var(--paper-hi); }
+
+/* rooms */
+.room {
+  --room-bg: var(--paper);
+  --room-fg: var(--ink);
+  --room-dim: var(--graphite);
+  --room-rule: var(--rule);
+  --band: var(--ink);
+  --band-fg: var(--paper);
+  position: relative;
+  background: var(--room-bg);
+  color: var(--room-fg);
+}
+.room[data-theme='paper-hi'] { --room-bg: var(--paper-hi); }
+.room[data-theme='white'] { --room-bg: var(--white-room); }
+.room[data-theme='night'] {
+  --room-bg: var(--night);
+  --room-fg: var(--chalk);
+  --room-dim: rgba(228, 234, 240, 0.56);
+  --room-rule: rgba(228, 234, 240, 0.18);
+  --band: #1d1a15;
+  --band-fg: var(--chalk);
+}
+.room[data-theme='walnut'] {
+  --room-bg: var(--walnut);
+  --room-fg: #eadfc8;
+  --room-dim: rgba(234, 223, 200, 0.56);
+  --room-rule: rgba(234, 223, 200, 0.18);
+  --band: #17120d;
+  --band-fg: #eadfc8;
+}
+.room[data-theme='blueprint'] {
+  --room-bg: var(--blueprint);
+  --room-fg: var(--chalk);
+  --room-dim: rgba(228, 234, 240, 0.6);
+  --room-rule: rgba(228, 234, 240, 0.2);
+  --band: #0a1d35;
+  --band-fg: var(--chalk);
+}

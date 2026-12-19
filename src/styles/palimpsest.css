@@ -1,0 +1,161 @@
+/* ── 05 Palimpsest ─────────────────────────────────────────── */
+
+.room--palimpsest .stage { background: var(--room-bg); }
+.room--palimpsest .walltext--palimpsest { width: min(30vw, 400px); }
+
+.palimpsest__stack {
+  position: absolute;
+  z-index: 2;
+  left: 37vw;
+  top: 50%;
+  width: min(58vw, 880px);
+  aspect-ratio: 700 / 520;
+  transform: translateY(-50%);
+}
+
+.pal__sheet {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  mix-blend-mode: multiply;
+  background: rgba(248, 243, 230, 0.1);
+  border: 1px solid rgba(23, 21, 15, 0.16);
+  box-shadow: 0 18px 30px -30px rgba(23, 21, 15, 0.35);
+  will-change: transform, opacity;
+}
+.pal__sheet svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pal__sheet.is-solo { z-index: 5; }
+.palimpsest__stack.has-solo .pal__sheet.is-solo { opacity: 1 !important; }
+.palimpsest__stack.has-solo .pal__sheet:not(.is-solo) { opacity: 0.07 !important; }
+
+.pal__tab {
+  position: absolute;
+  top: -25px;
+  left: calc(var(--i) * 19.2%);
+  height: 24px;
+  padding: 0 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(23, 21, 15, 0.2);
+  border-bottom: 0;
+  background: rgba(248, 243, 230, 0.72);
+  color: var(--sw);
+  font: 500 9px/1 var(--font-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pal__tab b { font-weight: 500; }
+.pal__tab i { font-style: normal; opacity: 0.7; }
+.pal__tab:hover { background: rgba(248, 243, 230, 0.95); }
+
+/* the years, each in the pencil it was drawn in */
+.palimpsest__years {
+  margin: 1.5em 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1px;
+}
+.palimpsest__years li { position: relative; }
+.palimpsest__years li::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.palimpsest__years li.is-current::before { opacity: 1; }
+
+.palimpsest__years button {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 5px 0 4px;
+  border: 0;
+  background: none;
+  color: var(--room-dim);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.palimpsest__years button:focus-visible {
+  outline: 1px solid var(--vermilion);
+  outline-offset: 3px;
+}
+.pal__sw {
+  flex: none;
+  width: 18px;
+  height: 0;
+  border-top: 2px solid var(--sw);
+  transform: translateY(-3px);
+}
+.pal__sw.is-dashed { border-top-style: dashed; }
+.pal__y { color: var(--sw); }
+.pal__n {
+  font: italic 400 13.5px/1 var(--font-serif);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--room-dim);
+  transition: color 0.3s;
+}
+.palimpsest__years button:hover .pal__n,
+.palimpsest__years button[aria-pressed='true'] .pal__n { color: var(--room-fg); }
+.palimpsest__years button[aria-pressed='true'] .pal__y {
+  text-decoration: underline;
+  text-decoration-color: var(--vermilion);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1280px) {
+  .pal__tab { left: calc(1% + var(--i) * 19.4%); padding: 0 8px; }
+  .pal__tab i { display: none; }
+}
+
+@media (max-width: 760px) {
+  .room--palimpsest .walltext--palimpsest {
+    top: calc(var(--bar-h) + 44px);
+    bottom: auto;
+    right: var(--gutter);
+    width: auto;
+  }
+  .room--palimpsest .walltext__title { font-size: 30px; }
+  .room--palimpsest .walltext__body { font-size: 14.5px; }
+  .palimpsest__years {
+    grid-template-columns: repeat(5, auto);
+    justify-content: start;
+    gap: 0 14px;
+    margin-top: 1.1em;
+  }
+  .palimpsest__years button { gap: 7px; }
+  .palimpsest__years li::before { left: 50%; top: auto; bottom: -7px; margin-top: 0; transform: translateX(-50%); }
+  .pal__sw { width: 10px; }
+  .pal__n { display: none; }
+  .palimpsest__stack {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: auto;
+    bottom: calc(var(--strip-h) + 66px);
+    width: auto;
+    transform: none;
+  }
+  .pal__tab { padding: 0 7px; font-size: 9px; left: calc(2% + var(--i) * 19.4%); }
+  .pal__tab i { display: none; }
+}

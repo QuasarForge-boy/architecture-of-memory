@@ -1,0 +1,9 @@
+node_modules/
+dist/
+shots/
+tools/_*.mjs
+tools/crop_plates.py
+public/plates/_contact.jpg
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,108 @@
+/* ── 07 The Long Room ──────────────────────────────────────── */
+
+.room--long .stage { background: var(--blueprint); }
+
+/* a lintel's lettering is measured once and then drawn at every distance,
+   so it must not change width with its size */
+.long__canvas { font-optical-sizing: none; }
+
+/* the wall text sits on the near wall, which the light from the end never reaches */
+.long__intro {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--bar-h) + 62px);
+  left: var(--gutter);
+  width: min(28vw, 400px);
+  will-change: opacity, transform;
+}
+.long__intro::before {
+  content: '';
+  position: absolute;
+  inset: -52px -110px -60px calc(var(--gutter) * -1);
+  z-index: -1;
+  background: radial-gradient(ellipse 64% 60% at 36% 44%, rgba(10, 29, 53, 0.8), rgba(10, 29, 53, 0) 100%);
+  pointer-events: none;
+}
+.long__title {
+  font: italic 300 clamp(30px, 3.25vw, 56px) / 1.02 var(--font-serif);
+  letter-spacing: -0.018em;
+}
+.long__hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.5em;
+  color: var(--room-dim);
+}
+.long__hint::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--vermilion);
+}
+
+.long__count {
+  position: absolute;
+  z-index: 4;
+  right: var(--gutter);
+  bottom: calc(var(--strip-h) + 22px);
+  color: var(--room-dim);
+}
+
+/* the ten doors as text: present for anyone the drawing cannot reach,
+   and shown when the walk is a still */
+.long__list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html.reduced .long__list {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 4vw, 64px);
+  padding: clamp(40px, 8vh, 96px) var(--gutter) clamp(60px, 12vh, 140px);
+  border-top: 1px solid var(--room-rule);
+}
+.long__list li {
+  display: flex;
+  gap: 18px;
+  padding: 14px 0 13px;
+  border-bottom: 1px solid var(--room-rule);
+}
+.long__list b {
+  flex: none;
+  font: 500 11px/1.9 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--vermilion);
+}
+.long__list span { font: 400 clamp(14px, 1vw, 16px) / 1.5 var(--font-serif); }
+
+@media (max-width: 760px) {
+  .long__intro {
+    top: auto;
+    bottom: calc(var(--strip-h) + 52px);
+    right: var(--gutter);
+    width: auto;
+  }
+  .long__intro::before {
+    inset: -44px calc(var(--gutter) * -1) -52px;
+    background: linear-gradient(to top, rgba(10, 29, 53, 0.86) 30%, rgba(10, 29, 53, 0));
+  }
+  .long__title { font-size: 28px; }
+  .long__intro .walltext__body { margin-top: 0.7em; font-size: 14px; line-height: 1.46; }
+  .long__hint { margin-top: 0.9em; }
+  .long__count {
+    top: calc(var(--bar-h) + 16px);
+    bottom: auto;
+  }
+  html.reduced .long__list { grid-template-columns: 1fr; }
+}

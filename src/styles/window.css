@@ -1,0 +1,101 @@
+/* ── 03 Window, 4:17 PM ────────────────────────────────────── */
+
+/* the wall text sits on the ceiling, which the sun never reaches */
+.room--window .walltext--window {
+  top: calc(var(--bar-h) + 62px);
+  bottom: auto;
+  width: min(27vw, 380px);
+}
+
+/* the morning patch climbs the left wall behind the text: keep the words readable */
+.room--window .walltext--window::before {
+  content: '';
+  position: absolute;
+  inset: -56px -120px -64px calc(var(--gutter) * -1);
+  z-index: -1;
+  background: radial-gradient(ellipse 62% 58% at 34% 44%, rgba(16, 14, 11, 0.62), rgba(16, 14, 11, 0) 100%);
+  pointer-events: none;
+}
+
+.window__ruler {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--bar-h) + 62px);
+  right: var(--gutter);
+  width: min(30vw, 400px);
+}
+.window__ruler label { display: block; color: var(--room-dim); }
+.window__ruler input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 26px;
+  margin: 6px 0 0;
+  background: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.window__ruler input[type='range']::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgba(228, 234, 240, 0.34);
+}
+.window__ruler input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2px;
+  height: 18px;
+  margin-top: -9px;
+  border: 0;
+  border-radius: 0;
+  background: var(--vermilion);
+}
+.window__ruler input[type='range']::-moz-range-track {
+  height: 1px;
+  background: rgba(228, 234, 240, 0.34);
+}
+.window__ruler input[type='range']::-moz-range-thumb {
+  width: 2px;
+  height: 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--vermilion);
+}
+.window__ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--room-dim);
+}
+
+@media (max-width: 760px) {
+  .room--window .walltext--window {
+    top: calc(var(--bar-h) + 44px);
+    right: var(--gutter);
+    width: auto;
+  }
+  .room--window .walltext--window::before {
+    inset: -40px calc(var(--gutter) * -1) -36px;
+    background: linear-gradient(to bottom, rgba(16, 14, 11, 0.5), rgba(16, 14, 11, 0));
+  }
+  .room--window .walltext__title { font-size: 30px; }
+  .room--window .walltext__body { font-size: 14.5px; }
+  .window__ruler {
+    top: auto;
+    bottom: calc(var(--strip-h) + 22px);
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+  }
+  /* the patch reaches the near edge of the floor; the ruler needs its own darkness */
+  .room--window .stage::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--strip-h) + 150px);
+    background: linear-gradient(to top, var(--room-bg) 34%, rgba(16, 14, 11, 0));
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,429 @@
+/* ── 04 Index of Absent Things ───────────────────────────────
+   A dark walnut room. The work is an oak index-card drawer seen from slightly
+   above: the front board carries the tab rail, and the tray behind it holds
+   twenty-four cards, filed by hand and never quite square to each other. */
+
+.room--index { --tray: #16110c; }
+
+.indexroom {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 62%);
+  column-gap: clamp(28px, 3.6vw, 64px);
+  align-content: center;
+  padding: calc(var(--bar-h) + 24px) var(--gutter) calc(var(--strip-h) + 24px);
+}
+
+/* the label heads the room, as it does in the pinned rooms */
+.room--index .indexroom > .room__label {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--bar-h) + 16px);
+}
+
+/* the wall text stands on the same line as the bottom of the drawer */
+.room--index .walltext--index {
+  position: relative;
+  z-index: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  width: min(31vw, 420px);
+}
+
+.drawer {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  min-width: 0;
+}
+
+/* ── the front board ───────────────────────────────────────── */
+
+.drawer__front {
+  position: relative;
+  padding: 15px 20px 11px;
+  background: var(--walnut-2);
+  border-bottom: 1px solid #0b0907;
+}
+/* its top face, seen from above */
+.drawer__front::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: rgba(234, 223, 200, 0.07);
+}
+
+.drawer__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: clamp(16px, 2vw, 32px);
+  row-gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(234, 223, 200, 0.2);
+}
+.drawer__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 0 10px;
+  border: 0;
+  background: none;
+  color: var(--room-dim);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.drawer__tab-n { opacity: 0.66; }
+.drawer__tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--vermilion);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+}
+.drawer__tab:hover,
+.drawer__tab[aria-selected='true'] { color: var(--room-fg); }
+.drawer__tab[aria-selected='true']::after { transform: scaleX(1); }
+
+.drawer__count {
+  padding-top: 9px;
+  color: var(--room-dim);
+  text-align: right;
+}
+.drawer__count span { color: var(--room-fg); }
+
+/* ── the tray ──────────────────────────────────────────────── */
+
+.drawer__box {
+  position: relative;
+  margin: 0 10px;
+  padding: 9px;
+  background: #292118;
+  border: 1px solid rgba(234, 223, 200, 0.22);
+  border-top: 0;
+}
+/* the floor of the tray, inside its walls */
+.drawer__box::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  background: var(--tray);
+  border: 1px solid rgba(234, 223, 200, 0.13);
+  /* the one shadow in the room: the tray's walls shading its own floor */
+  box-shadow: inset 0 26px 34px -22px rgba(0, 0, 0, 0.95);
+}
+
+.drawer__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 11px;
+  padding: 12px;
+  align-content: start;
+}
+
+/* ── the cards ─────────────────────────────────────────────── */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 96px;
+  padding: 8px 9px 7px;
+  border: 0;
+  border-top: 2px solid var(--vermilion);
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transform: translateY(var(--dy, 0px)) rotate(var(--r, 0deg));
+  transition:
+    transform 0.55s var(--ease-out),
+    opacity 0.3s linear,
+    background-color 0.3s;
+  transition-delay: var(--d, 0s);
+}
+.card[hidden] { display: none; }
+.card:hover,
+.card:focus-visible {
+  z-index: 3;
+  background: var(--paper-hi);
+  transform: translateY(-5px) rotate(0deg);
+  transition-delay: 0s;
+}
+.card.is-out {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(24px) rotate(var(--r, 0deg));
+}
+
+.card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 400 9px/1.2 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.card__head span:last-child { color: var(--graphite); }
+
+.card__title {
+  margin: 6px 0 7px;
+  font: italic 300 clamp(12px, 0.9vw, 13.5px) / 1.1 var(--font-serif);
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+
+.card__seen {
+  margin-top: auto;
+  font: 400 8.5px/1.3 var(--font-mono);
+  letter-spacing: 0.03em;
+  color: var(--graphite);
+}
+.card__seen i {
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+}
+
+/* ── reading view ──────────────────────────────────────────── */
+
+.cardview {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+  row-gap: clamp(18px, 3vh, 30px);
+  padding: calc(var(--bar-h) + 20px) var(--gutter) calc(var(--strip-h) + 20px);
+}
+.cardview[hidden] { display: none; }
+
+.cardview__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 14, 11, 0.92);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+.cardview.is-open .cardview__scrim { opacity: 1; }
+
+.cardview__card {
+  position: relative;
+  width: min(520px, 86vw);
+  aspect-ratio: 5 / 3;
+  perspective: 1600px;
+  cursor: pointer;
+}
+.cardview__card.is-settling { animation: card-settle 0.8s var(--ease-out) backwards; }
+@keyframes card-settle {
+  from { opacity: 0; transform: translateY(16px) rotate(-2.2deg); }
+}
+
+.cardview__sheet {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--ease-in-out);
+}
+.cardview__card.is-turned .cardview__sheet { transform: rotateY(180deg); }
+
+.cardview__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 26px 18px;
+  background: var(--card);
+  color: var(--ink);
+  border-top: 2px solid var(--vermilion);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.cardview__face--back { transform: rotateY(180deg); }
+
+.cardview__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font: 400 10px/1.3 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.cardview__head span:last-child { color: var(--graphite); }
+
+.cardview__title {
+  margin: auto 0;
+  padding: 12px 0;
+  font: italic 300 clamp(24px, 2.4vw, 34px) / 1.08 var(--font-serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.cardview__meta {
+  display: grid;
+  gap: 5px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font: 400 10px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.cardview__meta div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+}
+.cardview__meta dt {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.cardview__meta dd { margin: 0; color: var(--ink-2); }
+
+.cardview__note {
+  margin: auto 0;
+  padding: 12px 0;
+  font: italic 300 clamp(20px, 2vw, 28px) / 1.22 var(--font-serif);
+  letter-spacing: -0.014em;
+  text-wrap: pretty;
+}
+
+.cardview__turn {
+  display: flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+  font: 400 9.5px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.cardview__turn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 1.2;
+  overflow: visible;
+}
+
+.cardview__nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3.2vw, 44px);
+  color: var(--room-dim);
+}
+.cardview__nav button {
+  position: relative;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.cardview__nav button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 1px;
+  background: var(--vermilion);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+}
+.cardview__nav button:hover,
+.cardview__nav button:focus-visible { color: var(--chalk); }
+.cardview__nav button:hover::after,
+.cardview__nav button:focus-visible::after { transform: scaleX(1); }
+
+/* ── narrow: wall text first, then the drawer across the room ─ */
+
+@media (max-width: 1099px) {
+  .drawer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 899px) {
+  .indexroom {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    row-gap: clamp(34px, 7vh, 64px);
+    padding-bottom: calc(var(--strip-h) + clamp(48px, 9vh, 96px));
+  }
+  .room--index .indexroom > .room__label {
+    position: absolute;
+    left: var(--gutter);
+    top: calc(var(--bar-h) + 16px);
+  }
+  .room--index .walltext--index {
+    grid-row: 1;
+    align-self: start;
+    width: auto;
+    max-width: 46ch;
+    padding-top: clamp(34px, 6vh, 56px);
+  }
+  .drawer { grid-column: 1; grid-row: 2; }
+}
+
+@media (max-width: 619px) {
+  .drawer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 11px; }
+  .drawer__box { margin: 0 6px; padding: 8px; }
+  .drawer__box::before { inset: 8px; }
+  .drawer__front { padding: 15px 14px 11px; }
+  .drawer__count { text-align: left; }
+  .card { padding: 8px 9px 7px; }
+  .card__title { font-size: 14px; }
+  .cardview__face { padding: 14px 18px 12px; }
+  /* the card is a hand's width here: everything on it steps down to fit */
+  .cardview__title { font-size: 21px; padding: 8px 0; }
+  .cardview__meta { gap: 4px; padding-top: 10px; }
+  .cardview__meta div { grid-template-columns: 92px minmax(0, 1fr); gap: 10px; }
+  .cardview__meta dt { letter-spacing: 0.08em; }
+  .cardview__turn { margin-top: 10px; }
+}
+
+/* ── reduced motion: the drawer, without the filing ────────── */
+
+html.reduced .card,
+html.reduced .card:hover,
+html.reduced .card:focus-visible,
+html.reduced .card.is-out { transform: none; transition: none; }
+html.reduced .drawer__tab::after,
+html.reduced .cardview__scrim,
+html.reduced .cardview__sheet,
+html.reduced .cardview__nav button::after { transition: none; }
+html.reduced .cardview__card.is-settling { animation: none; }
+html.reduced .cardview__card.is-turned .cardview__sheet { transform: none; }
+html.reduced .cardview__face { backface-visibility: visible; }
+html.reduced .cardview__face--back { display: none; transform: none; }
+html.reduced .cardview__card.is-turned .cardview__face--front { display: none; }
+html.reduced .cardview__card.is-turned .cardview__face--back { display: flex; }

@@ -1,0 +1,192 @@
+/* ── 06 Rooms I Have Left ──────────────────────────────────── */
+
+.room--photos .stage {
+  --pw: 58vw;
+  --pg: 6vw;
+  --ph: calc(var(--pw) * 778 / 1413);
+  --py: 42vh;
+  --cap-y: calc(var(--bar-h) + 46px);
+}
+
+/* the wall text sits at the top of the sheet; the strip has what is under it */
+.walltext--photos {
+  top: calc(var(--bar-h) + 42px);
+  bottom: auto;
+  width: min(30vw, 400px);
+}
+.walltext--photos .walltext__title { margin: 0.34em 0 0.4em; }
+.walltext--photos .walltext__body {
+  margin-top: 0.9em;
+  max-width: 34ch;
+  font-size: clamp(14.5px, 0.98vw, 16.5px);
+  line-height: 1.5;
+}
+
+/* ── the strip ─────────────────────────────────────────────── */
+
+.photos__strip {
+  position: absolute;
+  left: 0;
+  top: var(--py);
+  display: flex;
+  gap: var(--pg);
+  width: max-content;
+  will-change: transform;
+}
+.photos__item { flex: 0 0 auto; width: var(--pw); }
+.photos__plate {
+  overflow: hidden;
+  aspect-ratio: 1413 / 778;
+}
+.photos__plate img {
+  position: absolute;
+  left: -8%;
+  top: -8%;
+  width: 116%;
+  height: 116%;
+  max-width: none;
+  object-fit: cover;
+  will-change: transform;
+}
+.photos__cap { display: none; }
+
+/* ── the chain: one tick and one number per plate ──────────── */
+
+.photos__ruler {
+  position: absolute;
+  left: 0;
+  top: var(--ry, calc(var(--py) + var(--ph) + 10px));
+  display: flex;
+  gap: var(--pg);
+  width: max-content;
+  height: 26px;
+  background: linear-gradient(var(--rule-strong), var(--rule-strong)) 0 0 / 100% 1px no-repeat;
+  will-change: transform;
+}
+/* ten links to the plate, counted from the plate's centre line */
+.photos__ruler::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  height: 5px;
+  background-image: repeating-linear-gradient(90deg, var(--graphite) 0 1px, transparent 1px calc((var(--pw) + var(--pg)) / 10));
+  background-position: calc(var(--pw) / 2) 0;
+  opacity: 0.8;
+}
+.photos__tick { position: relative; flex: 0 0 var(--pw); }
+.photos__tick i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 9px;
+  background: var(--ink);
+}
+.photos__tick b {
+  position: absolute;
+  left: 50%;
+  top: 15px;
+  transform: translateX(-50%);
+  font: 400 10px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--graphite);
+}
+.photos__tick.is-active i { height: 12px; background: var(--vermilion); }
+.photos__tick.is-active b { color: var(--vermilion); }
+
+/* ── the caption ───────────────────────────────────────────── */
+
+.photos__caption {
+  position: absolute;
+  right: var(--gutter);
+  top: var(--cap-y);
+  width: max-content;
+  max-width: min(40vw, 380px);
+  padding-top: 11px;
+  border-top: 1px solid var(--rule-strong);
+  text-align: right;
+  transition: opacity 0.3s;
+}
+.photos__caption.is-out { opacity: 0; }
+.photos__caption [data-photos-no] { color: var(--vermilion); }
+.photos__place {
+  margin: 0.42em 0 0.5em;
+  font: italic 300 clamp(19px, 1.72vw, 27px) / 1.12 var(--font-serif);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.photos__since { color: var(--room-dim); }
+.photos__cap-no { color: var(--vermilion); }
+
+/* ── phones: wall text above, strip below, caption under the plate ── */
+
+@media (max-width: 760px) {
+  .walltext--photos {
+    top: calc(var(--bar-h) + 40px);
+    right: var(--gutter);
+    width: auto;
+  }
+  .photos__caption {
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    max-width: none;
+    text-align: left;
+  }
+  .photos__place { font-size: 20px; }
+}
+
+/* ── reduced motion: the same five plates, as a scroller ───── */
+
+html.reduced .room--photos .stage {
+  --rw: min(86vw, 860px);
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: visible;
+  padding: calc(var(--bar-h) + 52px) 0 calc(var(--strip-h) + 56px);
+}
+html.reduced .walltext--photos {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: auto;
+  max-width: 640px;
+  margin: 0 var(--gutter) clamp(28px, 5vh, 60px);
+}
+html.reduced .photos__caption { display: none; }
+html.reduced .photos__strip {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: auto;
+  gap: clamp(16px, 4vw, 48px);
+  padding: 0 var(--gutter);
+  padding-right: calc(100% - var(--rw) - var(--gutter));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--gutter);
+  transform: none;
+  will-change: auto;
+}
+html.reduced .photos__item {
+  width: var(--rw);
+  scroll-snap-align: start;
+}
+html.reduced .photos__plate img { transform: none; will-change: auto; }
+html.reduced .photos__cap { display: block; margin-top: 14px; }
+html.reduced .photos__ruler {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: var(--rw);
+  gap: 0;
+  margin: 20px var(--gutter) 0;
+  transform: none;
+  will-change: auto;
+}
+html.reduced .photos__ruler::before { display: none; }
+html.reduced .photos__tick { flex: 1 1 0; }
