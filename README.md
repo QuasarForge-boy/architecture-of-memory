@@ -1,9 +1,9 @@
 <div align="center">
 
-# The Architecture of Memory · 记忆的建筑
+# Architecture of Memory
 
-**A digital exhibition in nine rooms — drawn live in the browser.**  
-*一场由九间展厅组成的交互式数字艺术展：关于我们在重建记忆时留下的、改写的与遗失的一切。*
+**A nine-room architectural exhibition drawn live in the browser.**  
+*记忆的建筑 · 九室实时绘制的数字艺术展。*
 
 [![Live Exhibition](https://img.shields.io/badge/Live%20Exhibition-Visit%20Now-D3371B?style=flat-square&logo=githubpages&logoColor=white)](https://quasarforge-boy.github.io/architecture-of-memory/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Zero%20Frameworks-3178C6?style=flat-square&logo=typescript&logoColor=white)](#)
